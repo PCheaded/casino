@@ -81,3 +81,5 @@ export const PHRASES = {
     "Я тут подумал... а что если вероятности — это просто иллюзия?"
   ]
 };
+
+export const teodor = new Teodor();
