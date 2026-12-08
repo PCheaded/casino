@@ -1,5 +1,5 @@
 import { gameState, ACHIEVEMENTS } from './state.js';
-import { Teodor } from './teodor.js';
+import { teodor } from './teodor.js'; // Импортируем готового Теодора
 
 // Импорт всех 21 игры
 import { renderSlots } from './games/slots.js';
@@ -54,7 +54,6 @@ const games = {
 };
 
 const container = document.getElementById('game-container');
-const teodor = new Teodor(); // Инициализация Теодора
 
 // Инициализация состояния при старте
 gameState.load();
@@ -80,7 +79,7 @@ document.getElementById('open-stats').onclick = () => {
   for (const [id, data] of Object.entries(ACHIEVEMENTS)) {
     const unlocked = gameState.achievements[id];
     const color = unlocked ? '#d4af37' : '#555';
-    list.innerHTML += `<div style="padding:10px; border:1px solid ${color}; border-radius:5px; background:${unlocked ? 'rgba(212,175,55,0.1)' : 'transparent'}; opacity:${unlocked ? 1 : 0.6};">
+    list.innerHTML += `<div style="padding:10px; border:1px solid ${color}; border-radius:5px; background:${unlocked ? 'rgba(212,175,55,0.1)' : 'transparent'}; opacity:${unlocked ? 1 : 0.6}; margin-bottom: 8px;">
       <div style="color:${color}; font-weight:bold; margin-bottom:3px;">${unlocked ? '🏆' : '🔒'} ${data.name}</div>
       <div style="font-size:0.85rem; color:#aaa;">${data.desc}</div>
     </div>`;
