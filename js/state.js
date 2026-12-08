@@ -88,13 +88,13 @@ export const gameState = {
 };
 
 export const ACHIEVEMENTS = {
-  first_game: { name: 'Первый раз, в первый класс', desc: 'Сыграть в любую игру' },
-  first_5_min: { name: 'Начало пути', desc: 'Поиграть 5 минут' },
-  rich: { name: 'Богатое состояние', desc: 'Выиграть 10 000' },
-  ludoman: { name: 'Лудоман', desc: 'Выиграть 1 000 000 000' },
-  no_cure: { name: 'Оно не лечится', desc: 'Поиграть 1 час' },
-  poor: { name: 'Бедняга', desc: 'Проиграть 10 раз подряд' },
-  unique_link: { name: 'УНИКАЛЬНАЯ ссылка', desc: 'Скопировать ссылку' },
-  eat_roll_sleep: { name: 'Eat. Roll. Sleep. Repeat', desc: 'Поиграть 10 часов' },
-  poke_teodor: { name: 'Руки!', desc: 'Ткнуть Теодора во время игры' }
+  first_game: { name: 'Первый раз, в первый класс', desc: ' ' },
+  first_5_min: { name: 'Начало пути', desc: ' ' },
+  rich: { name: 'Богатое состояние', desc: ' ' },
+  ludoman: { name: 'Лудоман', desc: ' ' },
+  no_cure: { name: 'Оно не лечится', desc: ' ' },
+  poor: { name: 'Бедни', desc: ' ' },
+  unique_link: { name: 'УНИКАЛЬНАЯ ссылка', desc: ' ' },
+  eat_roll_sleep: { name: 'Eat. Roll. Sleep. Repeat', desc: ' ' },
+  poke_teodor: { name: 'Руки!', desc: ' ' }
 };
