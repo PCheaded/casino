@@ -26,7 +26,7 @@ body {
 }
 .logo { display: flex; align-items: center; gap: 12px; }
 .logo h1 { font-size: 1.4rem; letter-spacing: 4px; color: #d4af37; text-shadow: 0 0 10px rgba(212,175,55,0.7); transition: text-shadow 0.3s; }
-.logo h1:hover { text-shadow: 0 0 20px rgba(212,175,55,1); }
+.logo h1:hover { text-shadow: 0 0 20px rgba(212,175,55,1); cursor: pointer; }
 .gear-icon { font-size: 1.6rem; display: inline-block; animation: spin 8s linear infinite; color: #b8860b; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -43,6 +43,7 @@ body {
   gap: 15px; padding: 15px;
   background: rgba(20,20,35,0.8);
   border-bottom: 1px solid rgba(212,175,55,0.3);
+  flex-wrap: wrap;
 }
 .bet-panel label { letter-spacing: 2px; }
 .bet-panel input {
@@ -52,8 +53,7 @@ body {
 .bet-quick { display: flex; gap: 6px; }
 .bet-quick button {
   background: rgba(212,175,55,0.15); border: 1px solid #d4af37; color: #d4af37;
-  padding: 6px 12px; cursor: pointer; font-family: inherit; border-radius: 4px;
-  transition: all 0.2s;
+  padding: 6px 12px; cursor: pointer; font-family: inherit; border-radius: 4px; transition: all 0.2s;
 }
 .bet-quick button:hover { background: rgba(212,175,55,0.4); box-shadow: 0 0 10px rgba(212,175,55,0.5); }
 
@@ -94,17 +94,15 @@ body {
 .play-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .result-msg {
-  text-align: center; font-size: 1.3rem; margin-top: 20px; min-height: 30px;
-  letter-spacing: 2px;
+  text-align: center; font-size: 1.3rem; margin-top: 20px; min-height: 30px; letter-spacing: 2px;
 }
 .result-msg.win { color: #4ade80; text-shadow: 0 0 15px #4ade80; }
 .result-msg.lose { color: #ef4444; text-shadow: 0 0 15px #ef4444; }
 
-/* --- Игровые элементы (карты, слоты и т.д.) --- */
+/* --- СЛОТЫ --- */
 .slots-machine { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
 .slot-reel {
-  width: 110px; height: 130px;
-  background: linear-gradient(180deg, #1a1a2e, #0a0a15);
+  width: 110px; height: 130px; background: linear-gradient(180deg, #1a1a2e, #0a0a15);
   border: 3px solid #d4af37; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   font-size: 3.5rem; overflow: hidden; position: relative;
@@ -113,17 +111,22 @@ body {
 .slot-reel.spinning { animation: shake 0.1s infinite; }
 @keyframes shake { 0%,100%{transform:translateX(0)} 50%{transform:translateX(3px)} }
 
-.card {
-  width: 80px; height: 115px; background: #fff; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 2rem; font-weight: bold; color: #0f0f1a;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-  animation: deal 0.4s ease-out;
+/* --- РУЛЕТКА --- */
+.roulette-wheel-wrap { position: relative; display: inline-block; width: 100%; text-align: center; margin: 20px 0; }
+.roulette-wheel {
+  width: 280px; height: 280px; border-radius: 50%; margin: 0 auto;
+  border: 6px solid #d4af37; position: relative;
+  background: conic-gradient(#dc2626 0deg 20deg, #171717 20deg 40deg, #dc2626 40deg 60deg,
+    #171717 60deg 80deg, #dc2626 80deg 100deg, #171717 100deg 120deg,
+    #dc2626 120deg 140deg, #171717 140deg 160deg, #dc2626 160deg 180deg,
+    #171717 180deg 200deg, #dc2626 200deg 220deg, #171717 220deg 240deg,
+    #dc2626 240deg 260deg, #171717 260deg 280deg, #dc2626 280deg 300deg,
+    #171717 300deg 320deg, #dc2626 320deg 340deg, #171717 340deg 360deg);
+  transition: transform 4s cubic-bezier(0.17,0.67,0.16,1);
+  box-shadow: 0 0 30px rgba(212,175,55,0.5);
 }
-@keyframes deal { from { transform: translateY(-100px) rotate(20deg); opacity: 0; } }
-.card.red { color: #dc2626; }
-.card.back { background: linear-gradient(45deg, #d4af37, #8b6914); color: transparent; }
-
+.roulette-pointer { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: #d4af37; z-index: 5; text-shadow: 0 0 10px #d4af37; }
+.roulette-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 60px; height: 60px; background: #d4af37; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #0f0f1a; }
 .roulette-bets { display: flex; justify-content: center; gap: 10px; margin: 15px 0; flex-wrap: wrap; }
 .roulette-bets button {
   padding: 10px 20px; border: 2px solid #d4af37; background: rgba(212,175,55,0.1);
@@ -132,37 +135,106 @@ body {
 .roulette-bets button:hover { background: rgba(212,175,55,0.3); }
 .roulette-bets button.active { background: #d4af37; color: #0f0f1a; font-weight: bold; }
 
-/* --- Теодор --- */
-#teodor-widget {
-  position: fixed; bottom: 20px; right: 20px; z-index: 90;
-  display: flex; flex-direction: column; align-items: flex-end;
-  cursor: pointer; user-select: none;
+/* --- КОСТИ --- */
+.dice-area { display: flex; justify-content: center; align-items: center; gap: 30px; margin: 30px 0; }
+.die {
+  width: 100px; height: 100px; background: #fff; border-radius: 15px;
+  display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr);
+  padding: 12px; box-shadow: 0 0 20px rgba(212,175,55,0.6), inset 0 0 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
 }
-#teodor-img { width: 120px; height: auto; filter: drop-shadow(0 0 10px rgba(212,175,55,0.5)); transition: transform 0.2s; }
+.die.rolling { animation: tumble 0.4s infinite; }
+@keyframes tumble { 0%,100%{transform:rotate(0) scale(1)} 50%{transform:rotate(180deg) scale(1.1)} }
+.pip { width: 18px; height: 18px; background: #0f0f1a; border-radius: 50%; align-self: center; justify-self: center; }
+
+/* --- МОНЕТА --- */
+.coin {
+  width: 140px; height: 140px; border-radius: 50%; margin: 30px auto;
+  background: radial-gradient(circle at 30% 30%, #f0d878, #b8860b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; color: #0f0f1a; font-weight: bold;
+  box-shadow: 0 0 30px rgba(212,175,55,0.8); transition: transform 0.1s;
+}
+.coin.flipping { animation: flip 0.3s linear infinite; }
+@keyframes flip { to { transform: rotateY(360deg); } }
+.coin-buttons { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+.coin-buttons button { padding: 12px 30px; border: 2px solid #d4af37; background: rgba(212,175,55,0.1); color: #d4af37; cursor: pointer; font-family: inherit; border-radius: 6px; font-size: 1rem; }
+.coin-buttons button.active { background: #d4af37; color: #0f0f1a; }
+
+/* --- КАРТЫ (Блэкджек, Дурак, Бакара и т.д.) --- */
+.card {
+  width: 80px; height: 115px; background: #fff; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; font-weight: bold; color: #0f0f1a;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+  animation: deal 0.4s ease-out;
+  flex-shrink: 0;
+}
+@keyframes deal { from { transform: translateY(-100px) rotate(20deg); opacity: 0; } }
+.card.red { color: #dc2626; }
+.card.back { background: linear-gradient(45deg, #d4af37, #8b6914); color: transparent; }
+.bj-area { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.bj-hand { display: flex; gap: 10px; min-height: 120px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.bj-btns { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+.bj-btns button { padding: 10px 25px; border: 2px solid #d4af37; background: rgba(212,175,55,0.1); color: #d4af37; cursor: pointer; font-family: inherit; border-radius: 6px; }
+.bj-btns button:hover { background: #d4af37; color: #0f0f1a; }
+
+/* --- КОЛЕСО --- */
+.wheel-wrap { position: relative; width: 320px; height: 320px; margin: 20px auto; }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 6px solid #d4af37; transition: transform 4s cubic-bezier(0.17,0.67,0.16,1); box-shadow: 0 0 40px rgba(212,175,55,0.6); }
+.wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: #d4af37; z-index: 5; }
+
+/* --- КРАШ --- */
+.crash-canvas { width: 100%; max-width: 800px; height: auto; aspect-ratio: 800/300; background: #0a0a15; border: 2px solid #d4af37; border-radius: 10px; display: block; margin: 0 auto; }
+.crash-mult { text-align: center; font-size: 3rem; font-weight: bold; color: #4ade80; margin: 15px 0; letter-spacing: 2px; }
+.crash-mult.crashed { color: #ef4444; animation: flash 0.3s; }
+@keyframes flash { 50% { opacity: 0.3; } }
+
+/* --- МИНЫ --- */
+.mines-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; max-width: 400px; margin: 20px auto; }
+.mine-cell { aspect-ratio: 1; background: linear-gradient(180deg, #2a2a45, #1a1a2e); border: 2px solid #d4af37; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; transition: all 0.2s; }
+.mine-cell:hover:not(.revealed) { transform: scale(1.05); box-shadow: 0 0 15px rgba(212,175,55,0.6); }
+.mine-cell.revealed { background: #0f0f1a; cursor: default; }
+.mine-cell.bomb { background: #7f1d1d; }
+.mine-cell.safe { background: #14532d; }
+.mines-info { text-align: center; font-size: 1.2rem; margin: 10px 0; }
+
+/* --- ПЛИНКО --- */
+.plinko-canvas { display: block; margin: 20px auto; background: #0a0a15; border: 2px solid #d4af37; border-radius: 10px; max-width: 100%; height: auto; }
+
+/* --- КЕНО --- */
+.keno-grid { display: grid; grid-template-columns: repeat(10,1fr); gap: 6px; max-width: 600px; margin: 20px auto; }
+.keno-cell { aspect-ratio: 1; background: #1a1a2e; border: 1px solid #d4af37; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; transition: all 0.2s; color: #d4af37; }
+.keno-cell:hover { background: rgba(212,175,55,0.3); }
+.keno-cell.selected { background: #d4af37; color: #0f0f1a; }
+.keno-cell.hit { background: #4ade80; color: #0f0f1a; animation: pop 0.3s; }
+.keno-cell.miss { background: #ef4444; color: #fff; }
+@keyframes pop { 50% { transform: scale(1.3); } }
+
+/* --- ТЕОДОР --- */
+#teodor-widget {
+  position: fixed; bottom: 10px; right: 10px; z-index: 90;
+  display: flex; flex-direction: column; align-items: flex-end;
+  user-select: none;
+  pointer-events: none;
+}
+#teodor-img { 
+  width: 100px; height: auto; filter: drop-shadow(0 0 10px rgba(212,175,55,0.5)); 
+  transition: transform 0.2s; cursor: pointer; pointer-events: auto;
+}
 #teodor-img:hover { transform: scale(1.05); }
 .teodor-speech {
   background: #fff; color: #000; padding: 10px 15px; border-radius: 15px;
   border-bottom-right-radius: 0; margin-bottom: 10px; font-weight: bold;
-  max-width: 250px; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  max-width: 250px; opacity: 0; transition: opacity 0.3s; pointer-events: auto;
   box-shadow: 0 4px 10px rgba(0,0,0,0.5); font-size: 0.9rem;
 }
 
-/* --- Модалки и ачивки --- */
-#stats-modal {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-  display: flex; align-items: center; justify-content: center; z-index: 100;
-}
-.modal-content {
-  background: #1a1a2e; border: 2px solid #d4af37; padding: 20px;
-  border-radius: 10px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;
-}
+/* --- МОДАЛКИ И АЧИВКИ --- */
+#stats-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: #1a1a2e; border: 2px solid #d4af37; padding: 20px; border-radius: 10px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto; }
 .modal-content h2, .modal-content h3 { color: #d4af37; margin-bottom: 15px; }
-.modal-content button {
-  display: block; width: 100%; margin-top: 20px; padding: 10px;
-  background: #d4af37; border: none; font-weight: bold; cursor: pointer; border-radius: 5px;
-  font-family: inherit;
-}
-
+.modal-content button { display: block; width: 100%; margin-top: 20px; padding: 10px; background: #d4af37; border: none; font-weight: bold; cursor: pointer; border-radius: 5px; font-family: inherit; }
 .achievement-toast {
   position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
   background: linear-gradient(90deg, #d4af37, #8b6914); color: #000;
@@ -173,22 +245,19 @@ body {
 
 .hidden { display: none !important; }
 
-/* --- Адаптивность для телефонов --- */
+/* --- АДАПТИВНОСТЬ --- */
 @media (max-width: 768px) {
-  .top-bar { flex-direction: column; gap: 15px; padding: 15px 10px; }
-  .stats { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .bet-panel { flex-wrap: wrap; padding: 10px; }
-  .bet-panel input { width: 80px; }
-  .bet-quick button { padding: 4px 8px; }
+  .top-bar { flex-direction: column; gap: 10px; padding: 10px; }
+  .stats { width: 100%; justify-content: space-around; flex-wrap: wrap; }
   .game-tabs { padding: 10px 5px; gap: 5px; }
   .tab { padding: 8px 10px; font-size: 0.75rem; }
   #game-container { padding: 10px; }
   .game-title { font-size: 1.4rem; }
-  .slot-reel { width: 70px; height: 90px; font-size: 2.5rem; }
+  .slot-reel { width: 80px; height: 100px; font-size: 2.5rem; }
+  .keno-grid { grid-template-columns: repeat(5, 1fr); }
   .card { width: 60px; height: 85px; font-size: 1.5rem; }
-  #teodor-widget { bottom: 10px; right: 10px; }
-  #teodor-img { width: 80px; }
-  .teodor-speech { font-size: 0.8rem; padding: 8px; max-width: 180px; }
-  .mines-grid { grid-template-columns: repeat(5, 1fr) !important; }
-  .keno-grid { grid-template-columns: repeat(5, 1fr) !important; }
+  #teodor-img { width: 70px; }
+  .teodor-speech { font-size: 0.8rem; padding: 8px; max-width: 150px; }
+  .roulette-wheel { width: 220px; height: 220px; }
+  .wheel-wrap { width: 250px; height: 250px; }
 }

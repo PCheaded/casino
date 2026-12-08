@@ -8,26 +8,24 @@ function createDeck() {
   for (const s of SUITS) for (const r of RANKS) deck.push({s, r});
   return deck.sort(() => Math.random() - 0.5);
 }
-
 function getRankPower(r) { return RANKS.indexOf(r); }
 
 export function renderFool(container) {
   container.innerHTML = `
     <h2 class="game-title">🃏 ДУРАК 🃏</h2>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-      <div id="bot-hand" style="display:flex; gap:5px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+      <div id="bot-hand" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
       <div class="teodor-in-game" style="text-align:center;">
         <img src="img/teodor/neutral.png" style="width:80px; height:auto;">
         <div style="font-size:0.8rem; color:#d4af37;">Теодор</div>
       </div>
     </div>
-    <div id="table-area" style="min-height:120px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; border:1px dashed #d4af37; padding:10px;">
-      <!-- Сюда кидаются карты -->
-    </div>
+    <div style="text-align:center; font-size:1.2rem; margin-bottom:10px;">Козырь: <span id="trump" style="color:#ef4444; font-size:1.5rem;"></span></div>
+    <div id="table-area" style="min-height:120px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; border:1px dashed #d4af37; padding:10px;"></div>
     <div id="player-hand" style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center; margin-bottom:20px;"></div>
     <div style="display:flex; justify-content:center; gap:15px;">
-      <button id="take-btn" class="play-btn" style="display:none; padding:10px 20px; font-size:1rem;">ВЗЯТЬ</button>
-      <button id="pass-btn" class="play-btn" style="display:none; padding:10px 20px; font-size:1rem;">БИТО</button>
+      <button id="take-btn" class="play-btn" style="display:none; padding:10px 20px; font-size:1rem; margin:0;">ВЗЯТЬ</button>
+      <button id="pass-btn" class="play-btn" style="display:none; padding:10px 20px; font-size:1rem; margin:0;">БИТО</button>
     </div>
     <div class="result-msg" id="result"></div>
   `;
@@ -38,24 +36,21 @@ export function renderFool(container) {
   const takeBtn = container.querySelector('#take-btn');
   const passBtn = container.querySelector('#pass-btn');
   const result = container.querySelector('#result');
+  const trumpEl = container.querySelector('#trump');
 
-  let deck, playerHand, botHand, table, trump, turn, isPlayerTurn, gameOver;
+  let deck, playerHand, botHand, table, trump, isPlayerTurn, gameOver;
 
   function init() {
     deck = createDeck();
-    trump = deck[0].s; // Козырь
-    playerHand = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
-    botHand = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
+    trump = deck[0].s;
+    trumpEl.textContent = trump;
+    playerHand = deck.splice(0, 6);
+    botHand = deck.splice(0, 6);
     table = [];
-    turn = 0; // 0 - игрок атакует, 1 - бот атакует
     isPlayerTurn = true;
     gameOver = false;
     result.textContent = '';
     result.className = 'result-msg';
-    
-    // Показываем козырь
-    document.getElementById('trump').textContent = trump;
-    
     renderAll();
     takeBtn.style.display = 'none';
     passBtn.style.display = 'none';
@@ -66,20 +61,16 @@ export function renderFool(container) {
     botHandEl.innerHTML = '';
     tableArea.innerHTML = '';
 
-    // Карты бота (рубашкой вверх)
     botHand.forEach(() => {
       const card = document.createElement('div');
       card.className = 'card back';
       botHandEl.appendChild(card);
     });
 
-    // Карты стола
-    table.forEach((c, i) => {
-      const card = createCardEl(c);
-      tableArea.appendChild(card);
+    table.forEach((c) => {
+      tableArea.appendChild(createCardEl(c));
     });
 
-    // Карты игрока
     playerHand.forEach((c, i) => {
       const card = createCardEl(c);
       card.style.cursor = 'pointer';
@@ -101,7 +92,6 @@ export function renderFool(container) {
     const card = playerHand[index];
     
     if (table.length === 0) {
-      // Атака
       table.push(card);
       playerHand.splice(index, 1);
       isPlayerTurn = false;
@@ -109,18 +99,14 @@ export function renderFool(container) {
       checkWin();
       setTimeout(botPlay, 1000);
     } else {
-      // Отбив
       const lastCard = table[table.length - 1];
       if (canBeat(card, lastCard)) {
         table.push(card);
         playerHand.splice(index, 1);
         renderAll();
         checkWin();
-        // Бот должен побить или взять
         isPlayerTurn = false;
         setTimeout(botRespond, 1000);
-      } else {
-        teodor.say("Эту карту нельзя побить.", 'sad');
       }
     }
   }
@@ -134,7 +120,6 @@ export function renderFool(container) {
   function botPlay() {
     if (gameOver) return;
     if (table.length === 0) {
-      // Бот атакует
       const card = botHand.shift();
       table.push(card);
       renderAll();
@@ -142,7 +127,6 @@ export function renderFool(container) {
       takeBtn.style.display = 'block';
       passBtn.style.display = 'block';
     } else {
-      // Бот отбивается
       botRespond();
     }
   }
@@ -160,12 +144,10 @@ export function renderFool(container) {
       passBtn.style.display = 'block';
       isPlayerTurn = true;
     } else {
-      // Бот берет
       botHand.push(...table);
       table = [];
       renderAll();
       isPlayerTurn = true;
-      turn = 0;
       takeBtn.style.display = 'none';
       passBtn.style.display = 'none';
     }
@@ -185,14 +167,13 @@ export function renderFool(container) {
   };
 
   passBtn.onclick = () => {
-    // Бот берет
     botHand.push(...table);
     table = [];
     renderAll();
-    turn = 0;
     isPlayerTurn = true;
     takeBtn.style.display = 'none';
     passBtn.style.display = 'none';
+    checkWin();
   };
 
   function checkWin() {
@@ -202,7 +183,6 @@ export function renderFool(container) {
       result.textContent = `Бот остался в дураках! Выигрыш +${bet * 2}`;
       result.className = 'result-msg win';
       state.win(bet * 2);
-      teodor.say("Ты обыграл бота. Я впечатлен.", 'happy');
       setTimeout(() => init(), 3000);
     }
     if (playerHand.length === 0 && table.length === 0) {
@@ -211,7 +191,6 @@ export function renderFool(container) {
       result.textContent = `Вы в дураках. Проигрыш -${bet}`;
       result.className = 'result-msg lose';
       state.lose(bet);
-      teodor.say("Ха! Ты остался в дураках.", 'happy');
       setTimeout(() => init(), 3000);
     }
   }
