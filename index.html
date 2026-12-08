@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Machinery Casino</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="gears-bg"></div>
+
+<header class="top-bar">
+  <div class="logo">
+    <span class="gear-icon">⚙</span>
+    <h1 id="site-logo" style="cursor:pointer;" title="Скопировать ссылку">DIVINE MACHINERY</h1>
+    <span class="gear-icon">⚙</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="label">ВЫИГРАНО</span><span id="total-win" class="val win">0</span></div>
+    <div class="stat"><span class="label">ПРОИГРАНО</span><span id="total-lose" class="val lose">0</span></div>
+    <button id="open-stats" style="background:#d4af37;color:#000;border:none;padding:8px 15px;border-radius:5px;cursor:pointer;font-weight:bold;font-family:inherit;">📊 Статистика</button>
+  </div>
+</header>
+
+<!-- Модальное окно статистики и достижений -->
+<div id="stats-modal" class="hidden">
+  <div class="modal-content">
+    <h2>📊 Статистика</h2>
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+      <span>Время в игре:</span> <b id="stat-time">0ч 0м</b>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+      <span>Всего выиграно:</span> <b id="stat-win" style="color:#4ade80;">0</b>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+      <span>Всего проиграно:</span> <b id="stat-lose" style="color:#ef4444;">0</b>
+    </div>
+    <hr style="border-color:rgba(212,175,55,0.3); margin:15px 0;">
+    <h3>🏆 Достижения</h3>
+    <div id="achievements-list" style="display:flex; flex-direction:column; gap:10px; max-height:300px; overflow-y:auto; padding-right:10px;"></div>
+    <button id="close-stats">Закрыть</button>
+  </div>
+</div>
+
+<div class="bet-panel">
+  <label>Ставка:</label>
+  <input type="number" id="bet-amount" value="100" min="1">
+  <div class="bet-quick">
+    <button data-bet="10">10</button>
+    <button data-bet="100">100</button>
+    <button data-bet="500">500</button>
+    <button data-bet="1000">1000</button>
+  </div>
+</div>
+
+<nav class="game-tabs">
+  <!-- Старые игры -->
+  <button class="tab active" data-game="slots">🎰 Слоты</button>
+  <button class="tab" data-game="roulette">🎡 Рулетка</button>
+  <button class="tab" data-game="dice">🎲 Кости</button>
+  <button class="tab" data-game="coinflip">🪙 Монета</button>
+  <button class="tab" data-game="blackjack">🃏 Блэкджек</button>
+  <button class="tab" data-game="wheel">☸ Колесо</button>
+  <button class="tab" data-game="crash">📈 Краш</button>
+  <button class="tab" data-game="mines">💣 Мины</button>
+  <button class="tab" data-game="plinko">🔻 Плинко</button>
+  <button class="tab" data-game="keno">🔢 Кено</button>
+  
+  <!-- Новые игры -->
+  <button class="tab" data-game="racing">🏇 Скачки</button>
+  <button class="tab" data-game="scratch">🎫 Купоны</button>
+  <button class="tab" data-game="fool">🃏 Дурак</button>
+  <button class="tab" data-game="checkers">⚫ Шашки</button>
+  <button class="tab" data-game="hangman">🔤 Виселица</button>
+  <button class="tab" data-game="tictactoe">❌⭕ Крестики-нолики</button>
+  <button class="tab" data-game="rps">✊ КНБ</button>
+  <button class="tab" data-game="lottery">🎟 Лотерея</button>
+  <button class="tab" data-game="highcard">🃏 Старшая карта</button>
+  <button class="tab" data-game="tarot">🔮 Таро</button>
+  <button class="tab" data-game="baccarat">👑 Бакара</button>
+</nav>
+
+<main id="game-container"></main>
+
+<script src="js/main.js" type="module"></script>
+</body>
+</html>
